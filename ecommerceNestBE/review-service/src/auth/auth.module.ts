@@ -6,8 +6,9 @@ import { JwtStrategy } from './jwt.strategy';
 @Module({
   imports: [
     PassportModule.register({ defaultStrategy: 'jwt' }),
+    
     JwtModule.register({
-      secret:'chooseAnyStrongKey', // 👈 same secret used in strategy
+      secret:'chooseAnyStrongKey', //  same secret used in strategy
       signOptions: { expiresIn: '1d' }, // token expiry (customizable)
     }),
   ],

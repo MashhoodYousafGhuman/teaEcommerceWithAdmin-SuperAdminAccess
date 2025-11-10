@@ -6,7 +6,7 @@ const User = require("../models/userSchema");
 const ErrorResponse = require("../utils/errorResponse");
 
 const superAdminEmails = ["superAdmin1@admin.com", "superAdmin2@admin.com"];
-const JWT_KEY = "chooseAnyStrongKey";
+const JWT_KEY = process.env.JWT_SECRET;
 const SALT_ROUNDS = 12;
 
 /**

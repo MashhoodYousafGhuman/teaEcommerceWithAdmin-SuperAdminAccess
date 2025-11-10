@@ -2,7 +2,7 @@ const jwt = require("jsonwebtoken");
 const ErrorResponse = require("../utils/errorResponse");
 const User = require("../models/userSchema");
 
-const JWT_KEY = "chooseAnyStrongKey";
+const JWT_KEY = process.env.JWT_SECRET;
 
 const checkAuth = async (req, res, next) => {
   if (req.method === "OPTIONS") {

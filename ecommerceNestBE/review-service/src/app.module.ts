@@ -9,18 +9,21 @@ import { NotificationsModule } from './notifications/notifications.module';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
+
     MongooseModule.forRootAsync({
       inject: [ConfigService],
+
       useFactory: (cfg: ConfigService) => ({
-        uri: 'mongodb+srv://mashhood:ecommereTeaProject@ecommereteacluster.idfk6bn.mongodb.net/test?retryWrites=true&w=majority&appName=ecommereTeaCluster',
+        uri: ConfigService.get<string>('MONGO_URI'),
         connectionFactory: (connection) => {
-          console.log('✅ MongoDB connected:', connection.name);
+          console.log('MongoDB connected:', connection.name);
           return connection;
         },
       }),
     }),
+    
     AuthModule,
-    UsersModule, // read-only access to users
+    UsersModule,  
     ReviewsModule,
     NotificationsModule,
   ],

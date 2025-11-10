@@ -4,6 +4,7 @@ const express = require("express");
 const bodyParser = require("body-parser");
 // const { swaggerUi, swaggerSpec } = require("./src/docs/swagger");
 
+
 const userRoutes = require("./src/routes/userRoutes");
 const productRoutes = require("./src/routes/productRoutes");
 const cartRoutes = require("./src/routes/cartRoutes");
@@ -70,7 +71,7 @@ app.use((error, req, res, next) => {
 connectDB();
 const PORT = process.env.PORT || 8000;
 app.listen(PORT, () => {
-  // console.log(`Database Connected`);
+  console.log(`Database Connected`);
   console.log(` Server running on port ${PORT}`);
 });
 
